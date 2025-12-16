@@ -1,12 +1,12 @@
-// Grok AI API Integration (Client-side)
+// Groq AI API Integration (Client-side)
 
-interface GrokMessage {
+interface GroqMessage {
   role: 'system' | 'user' | 'assistant'
   content: string
 }
 
-export class GrokAPI {
-  async chat(messages: GrokMessage[]): Promise<string> {
+export class GroqAPI {
+  async chat(messages: GroqMessage[]): Promise<string> {
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
@@ -24,7 +24,7 @@ export class GrokAPI {
       const data = await response.json()
       return data.content || 'Sorry, I could not generate a response.'
     } catch (error) {
-      console.error('Grok API Error:', error)
+      console.error('Groq API Error:', error)
       throw error
     }
   }
@@ -48,12 +48,12 @@ Focus on problem-solving, coding skills, and technical depth.
 Adapt your difficulty based on the candidate's responses.`,
 }
 
-// Create singleton instance
-let grokInstance: GrokAPI | null = null
+// Singleton instance
+let groqInstance: GroqAPI | null = null
 
-export function getGrokAPI(): GrokAPI {
-  if (!grokInstance) {
-    grokInstance = new GrokAPI()
+export function getGroqAPI(): GroqAPI {
+  if (!groqInstance) {
+    groqInstance = new GroqAPI()
   }
-  return grokInstance
+  return groqInstance
 }

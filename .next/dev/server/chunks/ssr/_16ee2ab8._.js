@@ -758,20 +758,32 @@ function VideoPanel({ isEditorOpen = false }) {
     }, [
         userStream
     ]);
-    // Single video looping
+    // Single video looping with proper initialization
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         const video = aiVideoRef.current;
         if (!video) return;
-        // Start playing on mount
-        const playVideo = async ()=>{
-            try {
-                await video.play();
-                console.log("AI video playing");
-            } catch (err) {
+        const initVideo = ()=>{
+            video.load();
+            video.play().catch((err)=>{
                 console.log("Video autoplay prevented:", err);
-            }
+                // Try playing on user interaction
+                document.addEventListener('click', ()=>{
+                    video.play().catch((e)=>console.log("Play failed:", e));
+                }, {
+                    once: true
+                });
+            });
         };
-        playVideo();
+        // Small delay to ensure DOM is ready
+        setTimeout(initVideo, 100);
+        // Ensure video loops
+        video.addEventListener('ended', ()=>{
+            video.currentTime = 0;
+            video.play();
+        });
+        return ()=>{
+            video.removeEventListener('ended', ()=>{});
+        };
     }, []);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "h-full bg-background relative",
@@ -800,14 +812,14 @@ function VideoPanel({ isEditorOpen = false }) {
                                     type: "video/mp4"
                                 }, void 0, false, {
                                     fileName: "[project]/components/video-panel.tsx",
-                                    lineNumber: 95,
+                                    lineNumber: 107,
                                     columnNumber: 11
                                 }, this),
                                 "Your browser does not support video playback."
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/video-panel.tsx",
-                            lineNumber: 87,
+                            lineNumber: 99,
                             columnNumber: 9
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -818,7 +830,7 @@ function VideoPanel({ isEditorOpen = false }) {
                                     children: "Johan Liebert"
                                 }, void 0, false, {
                                     fileName: "[project]/components/video-panel.tsx",
-                                    lineNumber: 101,
+                                    lineNumber: 113,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -826,13 +838,13 @@ function VideoPanel({ isEditorOpen = false }) {
                                     children: "AI Interviewer"
                                 }, void 0, false, {
                                     fileName: "[project]/components/video-panel.tsx",
-                                    lineNumber: 102,
+                                    lineNumber: 114,
                                     columnNumber: 11
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/video-panel.tsx",
-                            lineNumber: 100,
+                            lineNumber: 112,
                             columnNumber: 9
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -844,24 +856,24 @@ function VideoPanel({ isEditorOpen = false }) {
                                 className: "w-4 h-4"
                             }, void 0, false, {
                                 fileName: "[project]/components/video-panel.tsx",
-                                lineNumber: 112,
+                                lineNumber: 124,
                                 columnNumber: 35
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$volume$2d$2$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Volume2$3e$__["Volume2"], {
                                 className: "w-4 h-4"
                             }, void 0, false, {
                                 fileName: "[project]/components/video-panel.tsx",
-                                lineNumber: 112,
+                                lineNumber: 124,
                                 columnNumber: 69
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/video-panel.tsx",
-                            lineNumber: 106,
+                            lineNumber: 118,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/video-panel.tsx",
-                    lineNumber: 76,
+                    lineNumber: 88,
                     columnNumber: 9
                 }, this),
                 isEditorOpen ? // When editor is open: larger box at bottom (40% height)
@@ -876,7 +888,7 @@ function VideoPanel({ isEditorOpen = false }) {
                             playsInline: true
                         }, void 0, false, {
                             fileName: "[project]/components/video-panel.tsx",
-                            lineNumber: 120,
+                            lineNumber: 132,
                             columnNumber: 13
                         }, this),
                         cameraError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -886,12 +898,12 @@ function VideoPanel({ isEditorOpen = false }) {
                                 children: cameraError
                             }, void 0, false, {
                                 fileName: "[project]/components/video-panel.tsx",
-                                lineNumber: 130,
+                                lineNumber: 142,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/video-panel.tsx",
-                            lineNumber: 129,
+                            lineNumber: 141,
                             columnNumber: 15
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -901,18 +913,18 @@ function VideoPanel({ isEditorOpen = false }) {
                                 children: "You"
                             }, void 0, false, {
                                 fileName: "[project]/components/video-panel.tsx",
-                                lineNumber: 135,
+                                lineNumber: 147,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/video-panel.tsx",
-                            lineNumber: 134,
+                            lineNumber: 146,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/video-panel.tsx",
-                    lineNumber: 119,
+                    lineNumber: 131,
                     columnNumber: 11
                 }, this) : // When editor is closed: small floating box in bottom-right corner
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -926,7 +938,7 @@ function VideoPanel({ isEditorOpen = false }) {
                             playsInline: true
                         }, void 0, false, {
                             fileName: "[project]/components/video-panel.tsx",
-                            lineNumber: 141,
+                            lineNumber: 153,
                             columnNumber: 13
                         }, this),
                         cameraError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -936,12 +948,12 @@ function VideoPanel({ isEditorOpen = false }) {
                                 children: cameraError
                             }, void 0, false, {
                                 fileName: "[project]/components/video-panel.tsx",
-                                lineNumber: 151,
+                                lineNumber: 163,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/video-panel.tsx",
-                            lineNumber: 150,
+                            lineNumber: 162,
                             columnNumber: 15
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -951,29 +963,29 @@ function VideoPanel({ isEditorOpen = false }) {
                                 children: "You"
                             }, void 0, false, {
                                 fileName: "[project]/components/video-panel.tsx",
-                                lineNumber: 156,
+                                lineNumber: 168,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/video-panel.tsx",
-                            lineNumber: 155,
+                            lineNumber: 167,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/video-panel.tsx",
-                    lineNumber: 140,
+                    lineNumber: 152,
                     columnNumber: 11
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/video-panel.tsx",
-            lineNumber: 74,
+            lineNumber: 86,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/video-panel.tsx",
-        lineNumber: 72,
+        lineNumber: 84,
         columnNumber: 5
     }, this);
 }

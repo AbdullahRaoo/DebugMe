@@ -7,7 +7,11 @@ interface Message {
 
 export async function POST(request: NextRequest) {
   try {
+    console.log('Chat API route called')
+    
     const { messages } = await request.json()
+    
+    console.log('Received messages:', messages?.length, 'messages')
 
     if (!messages || !Array.isArray(messages)) {
       return NextResponse.json(
@@ -16,40 +20,47 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const apiKey = process.env.GROK_API_KEY
+    const apiKey = process.env.GROQ_API_KEY
+    console.log('API Key exists:', !!apiKey)
+    
     if (!apiKey) {
-      console.error('GROK_API_KEY not found in environment variables')
+      console.error('GROQ_API_KEY not found in environment variables')
       return NextResponse.json(
         { error: 'API key not configured' },
         { status: 500 }
       )
     }
 
-    const response = await fetch('https://api.x.ai/v1/chat/completions', {
+    console.log('Calling Groq API...')
+    
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: 'grok-beta',
+        model: 'llama-3.3-70b-versatile',
         messages: messages,
         temperature: 0.7,
         max_tokens: 500,
-        stream: false,
       }),
     })
 
+    console.log('Groq API response status:', response.status)
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}))
-      console.error('Grok API error:', response.status, errorData)
+      console.error('Groq API error:', response.status, errorData)
       return NextResponse.json(
-        { error: `Grok API error: ${response.status}`, details: errorData },
+        { error: `Groq API error: ${response.status}`, details: errorData },
         { status: response.status }
       )
     }
 
     const data = await response.json()
+    console.log('Groq API response received successfully')
+    
     const content = data.choices[0]?.message?.content || 'Sorry, I could not generate a response.'
 
     return NextResponse.json({ content })

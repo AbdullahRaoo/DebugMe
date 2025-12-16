@@ -50,22 +50,34 @@ export function VideoPanel({ isEditorOpen = false }: VideoPanelProps) {
     }
   }, [userStream])
 
-  // Single video looping
+  // Single video looping with proper initialization
   useEffect(() => {
     const video = aiVideoRef.current
     if (!video) return
 
-    // Start playing on mount
-    const playVideo = async () => {
-      try {
-        await video.play()
-        console.log("AI video playing")
-      } catch (err) {
+    const initVideo = () => {
+      video.load()
+      video.play().catch(err => {
         console.log("Video autoplay prevented:", err)
-      }
+        // Try playing on user interaction
+        document.addEventListener('click', () => {
+          video.play().catch(e => console.log("Play failed:", e))
+        }, { once: true })
+      })
     }
-    
-    playVideo()
+
+    // Small delay to ensure DOM is ready
+    setTimeout(initVideo, 100)
+
+    // Ensure video loops
+    video.addEventListener('ended', () => {
+      video.currentTime = 0
+      video.play()
+    })
+
+    return () => {
+      video.removeEventListener('ended', () => {})
+    }
   }, [])
 
   return (

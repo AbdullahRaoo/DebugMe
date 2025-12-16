@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Send, Upload, FileText, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { getGrokAPI, SYSTEM_PROMPTS } from "@/lib/grok-api"
+import { getGroqAPI, SYSTEM_PROMPTS } from "@/lib/grok-api"
 
 interface Message {
   id: string
@@ -62,8 +62,8 @@ export function RecruiterChat({ onReady }: RecruiterChatProps) {
     setIsLoading(true)
 
     try {
-      // Get Grok API instance
-      const grok = getGrokAPI()
+      // Get Groq API instance
+      const groq = getGroqAPI()
 
       // Build conversation history
       const conversationHistory = messages.map((msg) => ({
@@ -78,8 +78,12 @@ export function RecruiterChat({ onReady }: RecruiterChatProps) {
         { role: "user" as const, content: input },
       ]
 
+      console.log("Sending request to Groq API...")
+      
       // Get AI response
-      const aiResponse = await grok.chat(apiMessages)
+      const aiResponse = await groq.chat(apiMessages)
+      
+      console.log("Received response from Grok API:", aiResponse)
 
       const aiMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -96,6 +100,13 @@ export function RecruiterChat({ onReady }: RecruiterChatProps) {
       }
     } catch (error) {
       console.error("Error getting AI response:", error)
+      
+      // Log more details
+      if (error instanceof Error) {
+        console.error("Error message:", error.message)
+        console.error("Error stack:", error.stack)
+      }
+      
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
